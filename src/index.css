@@ -1,0 +1,240 @@
+/* ===== Токены: цвета и отступы меняются только здесь ===== */
+:root {
+  --bg: #f7f4ec;
+  --surface: #ffffff;
+  --ink: #0f1f3d;
+  --ink-soft: #4a5873;
+  --line: #d9d4c7;
+
+  /* статусы: фон + текст (подкрутите под себя) */
+  --queued-bg: #e9e6dc;
+  --queued-ink: #4a5873;
+  --running-bg: #dbe7ff;
+  --running-ink: #123a8f;
+  --succeeded-bg: #d9f0e0;
+  --succeeded-ink: #17613a;
+  --failed-bg: #fbe0dc;
+  --failed-ink: #9a2a1c;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+  line-height: 1.4;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+button:hover {
+  border-color: var(--ink);
+}
+
+
+:focus-visible {
+  outline: 3px solid var(--running-ink);
+  outline-offset: 2px;
+}
+
+/* ===== Страница ===== */
+.runs-page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-3);
+}
+
+/* ===== Поиск и фильтры ===== */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.search-input {
+  flex: 1 1 260px; /* растягивается, но не уже 260px */
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.status-filter {
+  display: flex;
+  flex-wrap: wrap; /* на узком экране кнопки переносятся */
+  gap: var(--space-2);
+}
+
+.filter-btn {
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.filter-btn:hover {
+  border-color: var(--ink);
+}
+
+.filter-btn--active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
+}
+
+/* ===== Список и карточка ===== */
+.run-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Кнопка внутри карточки: колонка из трёх рядов */
+.run-card__button {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-3);
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.run-card__button:hover {
+  border-color: var(--ink);
+}
+
+/* Ряд 1: название слева, статус справа */
+.run-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.run-card__title {
+  font-weight: 600;
+}
+
+/* Ряд 2: репозиторий / ветка */
+.run-card__meta {
+  color: var(--ink-soft);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* Ряд 3: дата и длительность */
+.run-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+/* ===== Бейджи статусов ===== */
+.status-badge {
+  display: inline-block;
+  flex-shrink: 0;
+  padding: var(--space-1) var(--space-2);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.status-badge--queued {
+  background: var(--queued-bg);
+  color: var(--queued-ink);
+}
+
+.status-badge--running {
+  background: var(--running-bg);
+  color: var(--running-ink);
+}
+
+.status-badge--succeeded {
+  background: var(--succeeded-bg);
+  color: var(--succeeded-ink);
+}
+
+.status-badge--failed {
+  background: var(--failed-bg);
+  color: var(--failed-ink);
+}
+
+/* ===== Панель деталей (drawer справа) ===== */
+.run-details {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: min(420px, 100%); /* на телефоне занимает всю ширину */
+  padding: var(--space-4) var(--space-3);
+  overflow-y: auto;
+  background: var(--surface);
+  border-left: 1px solid var(--line);
+  box-shadow: -8px 0 24px rgba(15, 31, 61, 0.12);
+}
+
+
+.run-details > button {
+  align-self: flex-end;
+}
+
+.run-details h2,
+.run-details h3,
+.run-details p {
+  margin: 0;
+}
+
+.run-details pre {
+  margin: 0 0 var(--space-1);
+  padding: var(--space-2);
+  background: var(--ink);
+  color: #e8ecf5;
+  border-radius: 6px;
+  font-size: 13px;
+  white-space: pre-wrap; /* длинные строки логов переносятся */
+  overflow-wrap: anywhere;
+}
+
+/* ===== Телефон ===== */
+@media (max-width: 600px) {
+  .runs-page {
+    padding: var(--space-3) var(--space-2);
+  }
+}
